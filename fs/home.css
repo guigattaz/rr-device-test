@@ -1,0 +1,606 @@
+/* Route Referrals, the home page's own parts (since 2026-11-16, the V6-B): on top of the official type and tokens (sales.css,
+   tokens.css). The V6 (his list of changes: the facts, Where you are today, the seven steps on the graphite island, What you
+   get, the math, Real results, How it starts, What's inside), then, at the end, the media audit against Brex, Casa and
+   Fireart: the steps as films, photographs with the product on them, the product at a size that reads on a phone, small
+   motion that ends on what is written. Research: research/2026-11-16-v6/ and research/2026-11-16-v6-r3/. */
+
+:root{
+  --r-tile: 32px;
+  --gutter: max(24px, env(safe-area-inset-left, 0px));
+  --green6: #1a6b3c;  /* the sample business's own green (Greenline), on its cards only */
+}
+[hidden]{ display: none !important; }   /* the math's other trades (sales.css has no such rule) */
+.aside{ text-wrap: balance; }
+
+/* ---------- the owners' results under the hero (2026-11-17, version B made official: in place of the $97 strip) ---------- */
+.pf{ margin-top: 72px; }
+.pf__lead{ display: grid; gap: 10px; margin-bottom: 28px; }
+.pf__h{ margin: 0; font: 600 clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem)/1.1 var(--font); letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
+.pf__row{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+/* the owners' results as Airbnb shows its co-hosts (his reference, 2026-11-24): a white card, a round photo of the owner's
+   trade at work, who, their words, a line, and their three numbers */
+.pf__t{ display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 32px 24px 22px; border: 1px solid var(--hairline); border-radius: 24px; background: #ffffff; box-shadow: 0 6px 20px rgba(0,0,0,.08); text-align: center; }
+.pf__av{ width: 104px; height: 104px; margin-bottom: 8px; border-radius: 50%; object-fit: cover; }
+.pf__name{ margin: 0; font: 600 1.375rem/1.2 var(--font); letter-spacing: -0.02em; color: var(--ink); }
+.pf__where{ display: flex; align-items: center; gap: 6px; margin: 0; font: 400 .9375rem/1.2 var(--font); color: var(--muted); }
+.pf__where svg{ width: 16px; height: 16px; color: var(--ink); }
+.pf blockquote{ margin: 6px 0 10px; max-width: 30ch; font: 400 1rem/1.45 var(--font); color: var(--muted); text-wrap: balance; }
+.pf__stats{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: stretch; margin: auto 0 0; padding: 16px 0 0; border-top: 1px solid var(--hairline); list-style: none; }
+.pf__stats li{ display: grid; gap: 2px; }
+.pf__stats b{ font: 600 1.25rem/1.1 var(--font); letter-spacing: -0.02em; color: var(--ink); }
+.pf__stats span{ font: 400 .8125rem/1.25 var(--font); color: var(--muted); }
+.pf__ok{ display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 28px 0 0; padding: 0; list-style: none; }
+.pf__ok li{ display: flex; align-items: center; gap: 8px; font: 500 1rem/1.3 var(--font); color: var(--ink); }
+.pf__ok li::before{ content: ""; width: 20px; height: 20px; border-radius: 50%; background: #2e9a50 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
+/* ---------- the film in the hero (2026-11-18): the frame, and one large button on it until it plays ---------- */
+.film__box{ position: relative; overflow: hidden; border-radius: var(--r-tile); background: #111; aspect-ratio: 16 / 9; max-width: 100%; }
+.film__v{ display: block; width: 100%; height: 100%; object-fit: contain; }   /* contain, not cover: the box is 16:9 like the film, and full screen on a 16:10 Mac cut its sides (his note, 2026-11-25) */
+/* the cover (his pick of 2026-12-03, round 4 C3): clean, to be clicked and watched. His street, one new customer as the app tells
+   him, and the play in its middle (a real button); a tap anywhere on the cover plays it too; once it plays the cover is gone */
+.hero__film{ container-type: inline-size; }
+.film__cover{ position: absolute; inset: 0; z-index: 1; overflow: hidden; cursor: pointer; background: #e9e4da; }
+.film__cover[hidden], html:not(.js) .film__cover{ display: none; }
+.cv__bg{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.cv__note{ position: absolute; left: 50%; top: 9%; transform: translateX(-50%); display: flex; align-items: center; gap: 1.8cqw; padding: 1.6cqw 2.6cqw 1.6cqw 1.8cqw; border-radius: 2.6cqw; background: var(--white); box-shadow: var(--sh-card); white-space: nowrap; text-align: left; }
+.cv__note > i{ flex: none; width: 4.8cqw; height: 4.8cqw; border-radius: 1.3cqw; background: #1a7f37 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat; }
+.cv__note > span{ display: grid; gap: .3cqw; }
+.cv__note b{ font: 600 2.3cqw/1.2 var(--font); color: var(--ink); }
+.cv__note small{ font: 400 1.9cqw/1.2 var(--font); color: var(--muted); }
+.film__cue{ position: absolute; z-index: 2; left: 50%; top: 60%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 1.6cqw; padding: 0; border: 0; background: none; cursor: pointer; }
+.film__cue i{ position: relative; display: grid; place-items: center; width: 13cqw; height: 13cqw; border-radius: 50%; background: var(--brand-art); box-shadow: 0 1.4cqw 3.6cqw rgba(0,0,0,.28); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+.film__cue svg{ width: 42%; height: 42%; margin-left: 8%; fill: var(--white); }
+.film__cue span{ padding: .9cqw 2cqw; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--ink); font: 600 2.4cqw/1 var(--font); white-space: nowrap; box-shadow: 0 .4cqw 1.2cqw rgba(0,0,0,.18); }
+.film__cue:hover i, .film__cover:hover + .film__cue i{ transform: scale(1.06); }
+.film__cue:focus-visible{ outline: none; } .film__cue:focus-visible i{ box-shadow: var(--focus); }
+.is-playing .film__cue{ display: none; }
+/* while the film loads, after the tap: a ring turns around the play, and the cover stays (2026-12-03) */
+.is-loading .film__cue i::after{ content: ""; position: absolute; inset: -.9cqw; border-radius: 50%; border: .55cqw solid var(--white); border-right-color: transparent; animation: cue-wait .8s linear infinite; }
+@keyframes cue-wait{ to{ transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce){ .is-loading .film__cue i::after{ animation: none; border-right-color: var(--white); opacity: .6; } }
+html:not(.js) .film__cue{ display: none; }   /* no script to start it: the player's own controls (ponytail audit 2026-11-29 #14) */
+/* a phone: the cover keeps the film's own 16:9 (it is clean since 2026-12-03); the note and the play a little larger to read */
+@media (max-width: 720px){ .film__box{ border-radius: 16px; }
+  .cv__note{ top: 7%; padding: 2cqw 3.4cqw 2cqw 2.2cqw; gap: 2.4cqw; } .cv__note > i{ width: 6.4cqw; height: 6.4cqw; } .cv__note b{ font-size: 3.5cqw; } .cv__note small{ font-size: 3cqw; }
+  .film__cue{ top: 62%; } .film__cue i{ width: 15cqw; height: 15cqw; } .film__cue span{ font-size: 3.4cqw; padding: 1.3cqw 3cqw; } }
+
+/* a phone: each owner a row, the photo small at its side; the four promises two by two */
+@media (max-width: 720px){
+  .pf{ margin-top: 48px; }
+  .pf__lead{ margin-bottom: 20px; }
+  .pf__row{ grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  /* on a phone the three cards are a row to swipe, the next one in view at the edge (Airbnb's rows of cards) */
+  .pf__row{ grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 14px; scroll-padding-inline: var(--gutter); }
+  .pf__row::-webkit-scrollbar{ display: none; }
+  .pf__t{ scroll-snap-align: start; padding: 24px 18px 18px; box-shadow: 0 4px 14px rgba(0,0,0,.07); }
+  .pf__av{ width: 84px; height: 84px; margin-bottom: 6px; }
+  .pf__name{ font-size: 1.25rem; }
+  .pf blockquote{ font-size: .9375rem; }
+  .pf__stats{ padding-top: 12px; }
+  .pf__ok{ gap: 10px 18px; margin-top: 18px; }
+  .pf__ok li{ font-size: .9375rem; }
+}
+.ck6 li::before{ content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
+
+/* ---------- three tinted tiles (Where you are today, How it starts) ---------- */
+.tiles3{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 56px 0 0; padding: 0; list-style: none; }
+.tiles3 > li{ display: grid; align-content: start; gap: 20px; }
+.t6{ position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--r-tile); }
+.t6cap{ max-width: 400px; font: 400 1.0625rem/1.5 var(--font); color: var(--muted); }
+.t6cap b{ font-weight: 600; color: var(--ink); }
+
+/* Where you are today (his review, 2026-11-17): the scenes sit on the photographs without covering them. The tiles take the
+   photos' own shape, so the pins land on the homes */
+#today .t6{ aspect-ratio: 800 / 999; }
+/* the fence: what the customer said, and the outcome at the foot */
+.say6{ position: absolute; left: 6%; top: 26%; max-width: 64%; padding: 10px 14px; border-radius: 18px 18px 18px 6px; background: var(--ink); color: #ffffff; font: 500 1rem/1.35 var(--font); box-shadow: 0 12px 26px -12px rgba(0,0,0,.55); }
+.say6 small{ display: block; margin-bottom: 3px; font: var(--t-label); letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+/* the street from above: his two homes and the eight that pay someone else, marked on the photo; what they add up to */
+.map6{ position: absolute; inset: 0; }
+.pin6{ position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #8d8d8d; box-shadow: 0 0 0 3px #ffffff, 0 4px 10px rgba(0,0,0,.35); }
+.pin6--you{ width: 24px; height: 24px; margin: -12px 0 0 -12px; background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.truck6{ position: absolute; transform: translate(-50%, -170%); padding: 4px 9px; border-radius: var(--r-pill); background: #ffffff; color: var(--ink); font: 600 .75rem/1.2 var(--font); white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.sum6{ position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 18px; background: #ffffff; box-shadow: var(--sh-card); }
+.sum6__n{ display: grid; gap: 3px; font: 600 1.75rem/1 var(--font); letter-spacing: -0.04em; color: var(--brand-solid); font-variant-numeric: tabular-nums; }
+.sum6__n small{ font: 400 .8125rem/1.3 var(--font); letter-spacing: 0; color: var(--muted); }
+.sum6__key{ display: grid; gap: 7px; flex: none; font: 500 .8125rem/1 var(--font); color: var(--ink); }
+.sum6__key span{ display: flex; align-items: center; gap: 7px; }
+.sum6__key .pin6{ position: static; width: 12px; height: 12px; margin: 0; box-shadow: none; background-size: 9px; }
+
+/* the community post */
+.post6{ position: absolute; left: 50%; top: 50%; width: 86%; transform: translate(-50%, -50%); display: grid; gap: 8px; padding: 16px; border-radius: 20px; background: #ffffff; box-shadow: var(--sh-card); font: 400 .875rem/1.35 var(--font); color: var(--ink); }
+.post6__who{ display: flex; align-items: center; gap: 10px; }
+.post6__who i{ width: 32px; height: 32px; flex: none; border-radius: 50%; background: #c9d6e6; }
+.post6__who span{ display: grid; gap: 2px; }
+.post6__who small{ font-size: .75rem; color: var(--muted); }
+.post6__q{ font: 500 .9375rem/1.35 var(--font); }
+.post6__r{ display: flex; align-items: flex-start; gap: 8px; }
+.post6__r i{ width: 22px; height: 22px; flex: none; margin-top: 2px; border-radius: 50%; background: #e3d4c4; }
+.post6__r + .post6__r i, .post6__gift + .post6__r i{ background: #d3e0cf; }
+.post6__r p{ padding: 7px 11px; border-radius: 14px; background: var(--soft); }
+.post6__r b{ display: block; font-size: .75rem; }
+.post6__gift{ justify-self: start; display: grid; gap: 2px; margin-left: 30px; padding: 8px 14px; border-radius: 12px; background: #1a6b3c; color: #ffffff; }
+.post6__gift small{ font: var(--t-label); letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
+.post6__gift b{ font: 600 1.25rem/1 var(--font); letter-spacing: -0.03em; }
+
+.post6__r b em{ margin-left: 4px; padding: 1px 6px; border-radius: var(--r-pill); background: var(--brand-solid); color: #ffffff; font: 600 .625rem/1.4 var(--font); font-style: normal; vertical-align: 1px; }
+.post6__r--you p{ color: var(--muted); }
+
+/* ---------- How it works: the graphite island, Apple's "Take a closer look" ---------- */
+.how6{ padding-block: clamp(56px, 6vw, 96px); }
+
+/* ---------- What you get: the product on the desk and in the hand, then what is his to set ---------- */
+.duo{ position: relative; display: grid; margin: 56px 0 0; }
+.duo__desk{ width: min(88%, 1040px); overflow: hidden; border: 1px solid var(--hairline); border-radius: 20px; background: #ffffff; box-shadow: var(--sh-float); }
+.duo__bar{ display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; background: var(--control); }
+.duo__bar i{ width: 10px; height: 10px; border-radius: 50%; background: #d4d4d4; }
+.duo__bar span{ flex: 1; margin-right: 46px; text-align: center; font: 400 .75rem/1 var(--font); color: var(--muted); }
+.duo__desk img{ display: block; width: 100%; height: auto; }
+.duo__phone{ position: absolute; right: 0; top: 18%; width: clamp(290px, 22vw, 300px); }   /* the customer page in it reads at 12px or more */
+.phone6{ padding: 3%; border-radius: 15% / 7%; background: #161616; box-shadow: var(--sh-float); }
+.phone6 img{ display: block; width: 100%; height: auto; border-radius: 12.5% / 5.8%; }
+.duo figcaption{ margin-top: 40px; }
+
+.own{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 56px 0 0; padding: 0; list-style: none; }
+.own__t{ display: grid; align-content: start; gap: 16px; padding: 16px 16px 22px; border-radius: 28px; background: var(--soft); }
+.own__t > p{ padding-inline: 8px; font: 400 .9375rem/1.45 var(--font); color: var(--muted); }
+.own__t > p b{ font-weight: 600; color: var(--ink); }
+.own__art{ position: relative; height: 210px; overflow: hidden; border-radius: 18px; background: #ffffff; }
+/* side by side, each one's words whole (his review 2026-11-17: a fan hid the words of the cards behind) */
+
+/* ---------- the math: V5's one block, his trade and his size, the return said out loud ---------- */
+.math6{ display: grid; justify-items: center; gap: 26px; max-width: 880px; margin: 56px auto 0; padding: clamp(28px, 5vw, 56px) clamp(20px, 5vw, 56px); border-radius: var(--r-tile); text-align: center; }
+.math6__set{ display: grid; justify-items: center; gap: 14px; width: 100%; }
+.seg6{ display: flex; gap: 4px; max-width: 100%; padding: 4px; border-radius: var(--r-pill); background: #ffffff; }
+.seg6 button{ min-height: 44px; padding: 0 clamp(12px, 3vw, 18px); border: 0; border-radius: var(--r-pill); background: none; font: 500 .9375rem/1 var(--font); color: var(--ink); white-space: nowrap; cursor: pointer; transition: background var(--d) var(--ease), color var(--d) var(--ease); }
+.seg6 button[aria-pressed="true"]{ background: var(--ink); color: #ffffff; }
+/* his two numbers the same way since 2026-11-28 (his rate joined his size): what it says on top, its slider the row's width under it */
+.size6{ display: none; flex-wrap: wrap; justify-content: center; gap: 2px 6px; width: min(100%, 440px); font: 500 .9375rem/1.4 var(--font); color: var(--muted); }
+.js .size6{ display: flex; }
+.size6 output{ font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.size6 input{ order: 3; flex: 0 0 100%; width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.calc6{ display: grid; justify-items: center; gap: 16px; }
+.calc6__num{ display: flex; align-items: baseline; gap: 0 10px; font: 600 clamp(4rem, 2.6rem + 6vw, 7rem)/1 var(--font); letter-spacing: -0.055em; color: var(--ink); font-variant-numeric: tabular-nums; }   /* his number in ink, as Airbnb's "€614" (C5) */
+.calc6__num small{ font: 500 1.0625rem/1 var(--font); letter-spacing: 0; color: var(--ink); }
+.calc6__what{ max-width: 560px; font: 400 1.0625rem/1.5 var(--font); color: var(--muted); text-wrap: balance; }
+.calc6__what b{ font-weight: 600; color: var(--ink); }
+/* his rule (2026-11-28): before the projection, what one new customer does against $97/mo, in his trade; the funnel's fixed
+   50%, 40% and 20% left for his own rate (1 in 20 to start), a sentence with its slider under it */
+.even6{ display: grid; gap: 6px; width: min(100%, 560px); padding: 22px 24px; border-radius: 16px; background: rgba(26,127,55,.12); text-wrap: balance; }   /* green, as the old math's bars (his ask on going live, 2026-11-28) */
+.even6__big{ font: 600 clamp(1.375rem, 1.15rem + .8vw, 1.75rem)/1.2 var(--font); letter-spacing: -0.02em; color: var(--ok); }
+.even6__sub{ font: 500 1.0625rem/1.4 var(--font); color: var(--ink); }
+.even6__fact{ margin-top: 4px; font: 400 .875rem/1.4 var(--font); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rate6{ display: grid; justify-items: center; gap: 2px; text-align: center; width: min(100%, 440px); font: 500 .9375rem/1.4 var(--font); color: var(--muted); text-wrap: balance; }
+.rate6 b{ font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rate6 input{ display: none; width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.js .rate6 input{ display: block; }
+/* his price (his ok via Growth RR, 2026-11-29): a field in a white box, 16 px so a phone doesn't zoom into it */
+.price6{ display: none; align-items: center; justify-content: center; gap: 8px; width: min(100%, 440px); font: 500 .9375rem/1.4 var(--font); color: var(--muted); }
+.js .price6{ display: flex; }
+.price6__box{ display: inline-flex; align-items: center; padding: 0 12px; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px var(--hairline); font-weight: 600; color: var(--ink); }
+.price6 input{ width: 6ch; height: 44px; padding: 0 0 0 2px; border: 0; background: none; font: 600 1rem/1 var(--font); color: var(--ink); font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+.price6 input::-webkit-outer-spin-button, .price6 input::-webkit-inner-spin-button{ -webkit-appearance: none; margin: 0; }
+
+/* ---------- the check list (Included) ---------- */
+
+
+/* ---------- What's inside: three things not shown yet, then the price with the whole list ---------- */
+/* the credits as the app shows them (design v3): the total on the business's colour as ribbed glass, white words on it */
+/* the month as the app draws it (design v3): four stops on a line */
+.buy6{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: 40px; overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--r-tile); background: #ffffff; box-shadow: var(--sh-card); }
+.buy6__price{ display: grid; align-content: center; justify-items: start; gap: 16px; padding: clamp(28px, 4vw, 56px); background: var(--soft); }
+.buy6__n{ font: var(--t-heading); font-size: clamp(3rem, 2rem + 3vw, 4.5rem); letter-spacing: var(--tr-heading); }
+.buy6__n small{ font: var(--t-section-support); color: var(--muted); letter-spacing: 0; }
+.buy6__worth{ font: var(--t-title); font-weight: 600; }
+.buy6__why{ font: 400 1rem/1.55 var(--font); color: var(--muted); }
+.buy6__why b{ font-weight: 600; color: var(--ink); }
+.buy6__list{ display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 24px; padding: clamp(28px, 4vw, 56px); }   /* one column since 2026-11-24: Included, then who built it (version B's price) */
+.buy6__list h3{ margin: 0 0 16px; }
+.ck6{ display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ck6 li{ display: flex; align-items: flex-start; gap: 10px; font: 400 .9375rem/1.4 var(--font); color: var(--ink); }
+.ck6 li::before{ margin-top: 1px; }
+
+/* ---------- a tablet ---------- */
+@media (max-width: 1100px){
+  .tiles3{ gap: 20px; }
+  .t6{ aspect-ratio: 4 / 5; }   /* narrower tiles: the scenes keep their words whole */
+  #today .post6{ width: 92%; padding: 12px; gap: 5px; font-size: .8125rem; }   /* three narrow tiles in the photos' shape: the post whole */
+  #today .post6__q{ font-size: .875rem; }
+  .own{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .buy6{ grid-template-columns: 1fr; }
+}
+
+/* ---------- a phone: groups go sideways, the next one at the edge; the steps open in place ---------- */
+@media (max-width: 720px){
+  .tiles3, .own{ display: grid; grid-auto-flow: column; grid-template-columns: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .tiles3::-webkit-scrollbar, .own::-webkit-scrollbar{ display: none; }
+  .tiles3{ grid-auto-columns: 84%; gap: 16px; margin-top: 32px; }
+  .tiles3 > li{ scroll-snap-align: start; }
+  #today .today6{ grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-inline: 0; padding-inline: 0; overflow: visible; scroll-snap-type: none; }   /* stacked: none of the three behind a swipe */
+  .t6{ border-radius: 24px; }
+  .t6cap{ font-size: 1rem; }
+  .post6{ width: 90%; padding: 13px; gap: 6px; font-size: .8125rem; }
+  .post6__q{ font-size: .875rem; }
+  .post6__r p{ padding: 6px 10px; }
+  .post6__gift{ padding: 8px 12px; }
+  .post6__gift b{ font-size: 1.0625rem; }
+
+
+  .own{ grid-auto-columns: 80%; gap: 12px; margin-top: 32px; }
+  .own__t{ scroll-snap-align: start; }
+
+  /* a row that moves with the page (home.js flow): its track is as tall as the row plus a step of the page for each card after
+     the first, and the row holds inside it while they pass, one at a time. The row no longer snaps: the page's scroll sets
+     which card it shows. */
+  .flow.is-on .flow__pin{ position: sticky; }
+  .flow__small{ position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }   /* the screen's height with the browser's bars showing */
+  .flow.is-on .own{ scroll-snap-type: none; }
+
+  .duo__desk{ width: 100%; border-radius: 14px; }
+  .duo__bar{ height: 26px; }
+  .duo__bar span{ font-size: .625rem; }
+  .duo figcaption{ margin-top: 28px; }
+
+  .math6{ margin-top: 32px; border-radius: 24px; gap: 22px; }
+  .seg6 button{ font-size: .875rem; }
+  .calc6__num{ flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  .calc6__num small{ flex-basis: 100%; text-align: center; }
+  .buy6{ margin-top: 28px; border-radius: 24px; }
+  .buy6__price .btn{ width: 100%; }
+  .buy6__list{ grid-template-columns: 1fr; gap: 24px; }
+}
+/* ---------- the media audit (2026-11-16) ---------- */
+.vh{ position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* photographs with the product laid on them (Casa): a generated photo fills the tile, a card of the product sits on its calm part */
+.t6--photo{ background: #dcdcd4; }
+.t6__photo{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1100px){
+  .duo__desk{ width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .seg6 button{ transition: none !important; }
+}
+
+#how .island{--ink:#222222;--muted:#6a6a6a;margin-inline:0;padding-block:clamp(56px,6vw,96px);background:transparent;color:var(--ink);border-radius:0;overflow:visible}
+
+
+/* version B of the product pictures, official since 2026-11-17 (his review: "imagens cortadas"). A real phone around a
+   whole screen of the app (its status bar is in the picture, scenes/phones.py): thin bezel, the island */
+.dv{position:relative;padding:2.4%;border-radius:15.5% / 7.2%;background:#1c1c1e;box-shadow:inset 0 0 0 1.5px #3a3a3c,0 0 0 1px rgba(0,0,0,.06),0 40px 70px -36px rgba(0,0,0,.42),0 16px 30px -20px rgba(0,0,0,.22)}
+.dv__s{position:relative;overflow:hidden;border-radius:13.4% / 6.2%}
+.dv__s img{display:block;width:100%;height:auto}
+.dv__i{position:absolute;z-index:3;left:50%;top:1.6%;width:30%;aspect-ratio:3.7;transform:translateX(-50%);border-radius:99px;background:#000}
+
+/* ---------- 2026-11-20, version B made official: What you get, How it works and Where you are today as they are now ---------- */
+/* What you get: six tiles, three across (two on a narrow computer; on a phone a row that moves with the page), each a
+   window on the product's own pictures (scenes/own.py) */
+.own--b{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.own--b .own__art{ height: 264px; }
+.own--b .own__t > p{ font-size: 1rem; }
+/* "It keeps asking for you" (2026-11-21): what goes out on its own, as an inbox shows it */
+/* a fan of three: the side cards tucked behind the middle one, so the three are whole in a narrow tile */
+/* a piece of a page, cut out on the tile's own grey: it starts at the window's top and runs out under its foot */
+.ownb-one{ background: var(--soft); box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); }
+.ownb-one img{ display: block; width: 100%; height: auto; }
+.ownb-one{ padding: 18px 18px 0; }
+.ownb-one::after{ content: ""; position: absolute; inset: auto 1px 1px; height: 44px; border-radius: 0 0 17px 17px; background: linear-gradient(to top, var(--soft), rgba(247,247,247,0)); }
+/* pieces of the product set together in one window (his review 2026-11-20, evening) */
+.ownb-set{ background: var(--soft); box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); }
+.ownb-set img{ position: absolute; display: block; height: auto; }
+/* his page: the card that introduces him, his video's button on his crew photo, and two photos of his work leaning on it */
+.ownb-page__meet{ left: 18px; top: 18px; width: 78%; border-radius: 14px; box-shadow: var(--sh-card); }
+.ownb-page__w{ position: absolute; z-index: 1; width: 32%; border-radius: 10px; overflow: hidden; box-shadow: var(--sh-card); }
+.ownb-page__w img{ position: static; width: 100%; aspect-ratio: 1; object-fit: cover; }   /* square: the two sit one above the other, each caption in view */
+/* its caption, small, as the page a neighbor opens wears it (his ask 2026-11-20) */
+.ownb-page__w i{ position: absolute; left: 5px; bottom: 5px; max-width: calc(100% - 10px); padding: 3px 6px; border-radius: 8px; background: rgba(255,255,255,.94); font: 600 .5625rem/1.2 var(--font); font-style: normal; color: var(--ink); }
+.ownb-page__w1{ right: 8px; top: 12px; transform: rotate(3deg); }
+.ownb-page__w2{ right: 16px; bottom: 8px; transform: rotate(-3deg); }
+.ownb-page::after{ content: ""; position: absolute; inset: auto 1px 1px; height: 40px; border-radius: 0 0 17px 17px; background: linear-gradient(to top, var(--soft), rgba(247,247,247,0)); }
+/* the neighbor who asked, and under her card the reply the Text button has already written, as his phone shows it */
+/* since Today's version A (2026-12-03) her card carries the reply's bubble and is taller: narrower, so the message under it
+   leaves the Text and Mark replied buttons in view */
+.ownb-reply__card{ left: 14px; top: 12px; width: 62%; }
+.ownb-reply__msg{ right: 14px; bottom: 14px; width: 76%; filter: drop-shadow(0 10px 18px rgba(0,0,0,.14)); }
+@media (max-width: 720px){
+  .own--b{ grid-template-columns: none; grid-auto-columns: 84%; }
+  .own--b .own__art{ height: 312px; }   /* round 2: room for the schedule and the three messages on a 320 px phone */
+  .ownb-one{ padding: 16px 16px 0; }
+  .ownb-reply__msg{ right: 10px; bottom: 12px; width: 92%; }
+  .ownb-reply__card{ left: 10px; top: 10px; width: 86%; }
+  .ownb-page__meet{ left: 14px; top: 14px; width: 80%; }
+}
+/* Where you are today (version B): three photographs in one look. Two scenes at the left, one above the other, and the street
+   with its money large at the right, in the photo's own shape so its pins stay on the homes. Every overlay is a white card */
+#today .todayb{ grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 32px; row-gap: 28px; }
+#today .todayb > li:nth-child(1){ grid-column: 1; grid-row: 1; }
+#today .todayb > li:nth-child(2){ grid-column: 1; grid-row: 2; }
+#today .todayb > li:nth-child(3){ grid-column: 2; grid-row: 1 / span 2; }
+#today .todayb > li:nth-child(-n+2) .t6{ aspect-ratio: 16 / 9; }
+.todayb .t6cap{ max-width: 540px; }
+/* the fence (photo C, his pick 2026-12-03): seen from the neighbor's porch, her head in the left foreground, the customer
+   waving across the street at the right. Her line sits left of her, over the house, its square corner toward her; the ending
+   sits on the empty road at the bottom right: neither card covers either woman */
+.todayb > li:nth-child(1) .t6__photo{ object-position: 50% 45%; }
+#today .todayb > li:nth-child(1) .say6{ left: auto; right: 40%; top: 6%; max-width: 48%; padding: 8px 12px; border-radius: 16px 16px 6px 16px; font-size: .875rem; }   /* smaller (his note, 2026-12-04: too big) */
+#today .todayb > li:nth-child(1) .say6 small{ margin-bottom: 2px; font-size: .6875rem; }
+#today .todayb > li:nth-child(1) .endb{ left: auto; right: 12px; }
+.todayb > li:nth-child(2) .t6__photo{ object-position: 50% 64%; }   /* the owner at his truck's door, phone in hand, beside the post */
+.todayb .say6{ left: 12px; top: 12px; max-width: 60%; background: #ffffff; color: var(--ink); box-shadow: var(--sh-card); }
+.todayb .say6 small{ color: var(--muted); opacity: 1; }
+.endb{ position: absolute; left: 12px; bottom: 12px; display: grid; gap: 3px; padding: 10px 14px; border-radius: 18px; background: #ffffff; box-shadow: var(--sh-card); font: 600 1.125rem/1.15 var(--font); letter-spacing: -0.02em; color: var(--ink); }
+.endb small{ font: var(--t-label); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+#today .todayb .post6{ left: auto; right: 12px; top: 12px; bottom: auto; width: min(292px, 54%); transform: none; gap: 6px; padding: 12px; border-radius: 18px; font-size: .8125rem; }
+#today .todayb .post6__q{ font-size: .875rem; }
+.todayb .post6__who i, .todayb .post6__r i{ background: #dddbd5 !important; }
+/* where and when she posted, in a burnt orange (his ask 2026-11-20): 5.6:1 on the white post */
+.todayb .post6__who small{ color: #a8501c; }
+.todayb .post6__gift, .todayb .post6__r b em{ background: var(--ink); }
+.todayb .sum6__n{ font-size: 2.25rem; }
+@media (max-width: 1100px){
+  #today .todayb{ column-gap: 20px; }
+  #today .todayb > li:nth-child(-n+2) .t6{ aspect-ratio: 4 / 3; }   /* narrower: the post whole */
+  #today .todayb > li:nth-child(1) .say6 span{ display: block; }   /* her line in two, the bubble hugging it, clear of both heads */
+}
+@media (max-width: 720px){
+  #today .todayb{ grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  #today .todayb > li:nth-child(n){ grid-column: auto; grid-row: auto; }
+  #today .todayb > li:nth-child(1) .t6{ aspect-ratio: 3 / 2; }
+  #today .todayb > li:nth-child(1) .say6{ top: 8px; padding: 6px 10px; font-size: .8125rem; }   /* its corner at her shoulder */
+  /* the post scene on a phone: the owner at his truck on top, the post under him, over the photo's foot only */
+  #today .todayb > li:nth-child(2) .t6{ aspect-ratio: auto; background: var(--soft); }
+  .todayb > li:nth-child(2) .t6__photo{ position: static; height: auto; aspect-ratio: 16 / 10; object-position: 50% 52%; }
+  #today .todayb .post6{ position: relative; left: auto; right: auto; top: auto; bottom: auto; width: auto; margin: -44px 12px 12px; }
+  .todayb .sum6__n{ font-size: 1.75rem; }
+}
+@media (max-width: 1100px) and (min-width: 721px){ .own--b{ grid-template-columns: repeat(2, minmax(0, 1fr)); } .own--b .own__art{ height: 288px; } }
+/* the price card holds the ask's form (2026-11-20): every button on the page lands here */
+.buy6{ scroll-margin-top: 8px; }
+.buy6__when{ font: 500 1rem/1.5 var(--font); color: var(--ink); }
+/* the narrowest iPhone screen (320 px, Display Zoom): the math's picker shares the row and its number fits (phone check 2026-11-20) */
+@media (max-width: 360px){
+  :root{ --gutter: max(16px, env(safe-area-inset-left, 0px)); }   /* the page's own gutter here (sales.css): a row that goes sideways bled 8 px past it */
+  .seg6{ width: 100%; }
+  .seg6 button{ flex: 1 1 0; min-width: 0; padding: 4px 4px; font-size: .8125rem; line-height: 1.15; white-space: normal; }
+  .calc6__num{ font-size: 3rem; }
+}
+/* from version B (on the official page since 2026-11-24): Set up for your trade, its six pieces and the usual way beside them;
+   the founder beside the price; what he can change on each piece, in green */
+.built6{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 1040px; margin: 48px auto 0; padding: 0; list-style: none; }
+.who6{ display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.who6 img{ width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.who6 p{ color: var(--muted); font-size: .9375rem; }
+.who6 b{ color: var(--ink); font-weight: 600; }
+@media (max-width: 860px){
+  .built6{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 28px; }
+}
+/* 2026-11-24 (his list item 6): the neighbor's sales page beside the dashboard, in front of the customer's page */
+.duo__phone--page{ right: 214px; top: 15%; width: 246px; z-index: 2; }
+@media (min-width: 1101px){ .duo .duo__phone:not(.duo__phone--page){ top: 5%; width: 270px; } }   /* both phones end above the caption (its 40px) at every width */
+/* version C (2026-11-24): the math (at the end of today until 2026-12-04, its own section above the price since); the quiet button between sections (dark, Airbnb's own); the three steps
+   and his number beside the price */
+.aside--mech b{ color: var(--ink); font-weight: 600; }
+.today6__math{ display: grid; gap: 20px; margin-top: 64px; }
+#math .today6__math{ margin-top: 0; }   /* its own section since 2026-12-04: the chapter's own space above it */
+.today6__math > .math6{ width: 100%; min-width: 0; margin-top: 0; }
+@media (max-width: 420px){ .seg6{ width: 100%; } .seg6 button{ flex: 1 1 0; min-width: 0; padding-inline: 6px; } }   /* the three trades share the card's width on every phone (version C, 2026-11-24) */   /* in a grid its auto margins shrank it to its content, 12 px past the gutter on a phone */
+.today6__q{ margin: 0; text-align: center; font: 600 clamp(1.375rem, 1.1rem + 1vw, 1.875rem)/1.2 var(--font); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.cta6{ display: flex; justify-content: center; margin: 48px 0 0; }
+.btn-quiet{ background: #222222; color: #ffffff; }
+.btn-quiet:hover{ background: #000000; }
+.next6{ display: grid; gap: 0; margin: 4px 0 2px; padding: 0; list-style: none; border-top: 1px solid var(--hairline); }
+.next6 li{ display: grid; grid-template-columns: 32px 1fr auto; gap: 8px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+.next6 b{ font: 600 .8125rem/1 var(--font); color: var(--muted); font-variant-numeric: tabular-nums; }
+.next6 span{ font: 600 .9375rem/1.3 var(--font); color: var(--ink); }
+.next6 small{ font: 400 .8125rem/1.3 var(--font); color: var(--muted); }
+@media (max-width: 720px){ .today6__math{ margin-top: 40px; } #math .today6__math{ margin-top: 0; } .cta6{ margin-top: 32px; } }
+/* version C (2026-11-24): the usual way as Airbnb's AirCover table: rows of what he gets, a check or a cross in each column */
+.cmp6{ width: 100%; max-width: 880px; margin: 56px auto 0; border-collapse: collapse; }
+.cmp6 th, .cmp6 td{ padding: 15px 0; border-bottom: 1px solid var(--hairline); }
+.cmp6 thead th{ padding-top: 0; font: 500 .9375rem/1.25 var(--font); color: var(--ink); text-align: center; }
+.cmp6 tbody th{ padding-right: 20px; text-align: left; font: 600 1rem/1.35 var(--font); color: var(--ink); }
+.cmp6 td{ width: 22%; text-align: center; vertical-align: middle; }
+.cmp6 svg{ width: 22px; height: 22px; vertical-align: middle; }
+.cmp6__y{ color: #1f8a4c; } .cmp6__n{ color: #d93025; }
+.cmp6__price td{ font: 600 .9375rem/1.3 var(--font); color: var(--ink); }
+.cmp6__price td + td{ font-weight: 400; color: var(--muted); }
+.cmp6__note{ max-width: 880px; margin: 12px auto 0; font: 400 .8125rem/1.45 var(--font); color: var(--muted); }
+@media (max-width: 720px){ .cmp6{ margin-top: 36px; } .cmp6 tbody th{ padding-right: 10px; font-size: .9375rem; } .cmp6 thead th{ font-size: .8125rem; } .cmp6 td{ width: 19%; } .cmp6 tbody th{ font-size: .875rem; line-height: 1.3; } .cmp6__price td{ font-size: .8125rem; } }
+/* version C, stage C3 (2026-11-24): the pieces made live. On a computer the card and its gifts stand beside the six pieces, as
+   Airbnb sets a picture beside a list; on a tablet and a phone they sit side by side above them. A gift picked is shown as Airbnb
+   shows a choice: a 2px dark border, no colour */
+.kit6{ display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; max-width: 1040px; margin: 48px auto 0; }
+.kit6 .built6{ grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; margin: 0; }
+.pv6{ display: grid; gap: 20px; }
+.pv6__pick{ display: grid; gap: 12px; min-width: 0; }
+.pv6__q{ margin: 0; font: 600 1.0625rem/1.3 var(--font); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.pick6{ display: grid; gap: 8px; }
+.pick6 button{ display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 10px 16px; border: 1px solid #dddddd; border-radius: 12px; background: #ffffff; font: 500 .9375rem/1.25 var(--font); color: var(--ink); text-align: left; cursor: pointer; transition: border-color var(--d) var(--ease), box-shadow var(--d) var(--ease); }
+.pick6 button:hover{ border-color: #222222; }
+.pick6 button[aria-pressed="true"]{ border-color: #222222; box-shadow: inset 0 0 0 1px #222222; }
+.pick6 small{ font: 500 .75rem/1.2 var(--font); color: var(--muted); }
+.pv6__note{ margin: 0; font: 400 .875rem/1.45 var(--font); color: var(--muted); }
+.pv6__card{ order: -1; margin: 0; }
+.pv6__card img{ display: block; width: 100%; max-width: 100%; height: auto; border-radius: 20px; box-shadow: var(--sh-card); }
+@media (max-width: 960px){
+  .kit6{ display: block; }
+  .kit6 .built6{ grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; }
+  .pv6{ grid-template-columns: minmax(0, 1fr) minmax(130px, 42%); gap: 16px; align-items: center; max-width: 640px; margin-inline: auto; }
+  .pv6__card{ order: 0; }
+}
+@media (max-width: 720px){
+  .kit6{ margin-top: 28px; }
+  .kit6 .built6{ grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
+  .pv6{ grid-template-columns: minmax(0, 1fr) minmax(130px, 45%); }
+  .pv6__q{ font-size: .9375rem; }
+  .pick6 button{ min-height: 44px; padding: 8px 12px; font-size: .875rem; flex-wrap: wrap; row-gap: 0; }
+  .pick6 small{ font-size: .6875rem; }
+  .pv6__note{ font-size: .8125rem; }
+  .pv6__card img{ border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce){ .pick6 button{ transition: none; } }
+/* HOW IT WORKS since version C, stage C4 (2026-11-24): one phone that stays, four steps beside it (Airbnb's launch pages). The
+   numbers in grey, the open step in ink with its bar; his part a quiet tag. The screens cross-fade; each plays the one thing the
+   product does in it, with transform and opacity only, for its step's time (--dur, from the step) */
+.hw6{ display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(40px, 6vw, 88px); align-items: center; max-width: 1000px; margin: 56px auto 0; }
+.hw6__steps{ display: grid; margin: 0; padding: 0; list-style: none; }
+.hw6__steps li{ border-top: 1px solid var(--hairline); }
+.hw6__steps li:last-child{ border-bottom: 1px solid var(--hairline); }
+.hw6__steps button{ position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; width: 100%; padding: 24px 0; border: 0; background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+.hw6__steps button:focus-visible{ outline: none; box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #222222; border-radius: 12px; }
+.hw6__n{ font: 600 2.5rem/1 var(--font); letter-spacing: -0.04em; color: #929292; font-variant-numeric: tabular-nums; transition: color var(--d) var(--ease); }
+.hw6__k{ display: none; }
+.hw6__t{ display: grid; gap: 6px; min-width: 0; }
+.hw6__t small, .hw6__cap small{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 .8125rem/1.2 var(--font); color: var(--muted); }
+.hw6__t em, .hw6__cap em{ padding: 3px 8px; border-radius: var(--r-pill); background: #f2f2f2; color: #222222; font: 600 .6875rem/1.2 var(--font); font-style: normal; }
+.hw6__t b{ font: 600 1.375rem/1.25 var(--font); letter-spacing: -0.015em; color: var(--muted); transition: color var(--d) var(--ease); }
+.hw6__t > span{ font: 400 1rem/1.5 var(--font); color: var(--muted); }
+.hw6__steps li.is-on .hw6__n, .hw6__steps li.is-on b, .hw6__steps button:hover b{ color: var(--ink); }
+.hw6__bar{ position: absolute; left: 0; right: 0; top: -1px; height: 2px; overflow: hidden; border-radius: 2px; }
+.hw6__bar::after{ content: ""; position: absolute; inset: 0; background: #222222; transform: scaleX(0); transform-origin: left; }
+.hw6.is-auto li.is-on .hw6__bar::after{ animation: hw6-fill var(--dur, 5s) linear both; }
+.hw6__phone{ position: relative; width: 100%; max-width: 300px; justify-self: center; }
+.hw6__dv{ cursor: pointer; }
+.hw6__dv .dv__s{ aspect-ratio: 390 / 844; container-type: inline-size; }
+.hw6__sc{ position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .3s var(--ease); }
+.hw6__sc.is-on{ opacity: 1; }
+.hw6__sc video{ display: block; width: 100%; height: 100%; object-fit: cover; background: #ffffff; }
+/* round 2: the bar goes with the film: held while it loads or is paused (is-playing: home.js) */
+.hw6.is-auto:not(.is-playing) li.is-on .hw6__bar::after{ animation-play-state: paused; }
+.hw6.is-auto.is-still li.is-on .hw6__bar::after{ animation-play-state: running; }   /* no film plays by itself (Low Power Mode): the stills at the films' pace */
+.hw6.is-paused *, .hw6.is-paused *::after, .hw6.is-away *, .hw6.is-away *::after{ animation-play-state: paused !important; }
+@keyframes hw6-fill{ to{ transform: scaleX(1); } }
+.hw6__pp{ position: absolute; right: -44px; bottom: 8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--control); color: #222222; cursor: pointer; }
+.hw6__pp svg{ width: 12px; height: 12px; fill: currentColor; }
+.hw6__pp .i-play, .hw6.is-paused .hw6__pp .i-pause{ display: none; }
+.hw6.is-paused .hw6__pp .i-play{ display: block; }
+.hw6__pp:focus-visible{ outline: none; box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #222222; }
+/* ponytail audit 2026-11-24 #1: beside the phone it passed the page's edge from 721 to about 1,090 px (the page clips it): under it there */
+@media (min-width: 721px) and (max-width: 1100px){ .hw6__pp{ right: 0; bottom: auto; top: calc(100% + 8px); } }
+.hw6__cap{ display: none; }
+@media (max-width: 720px){
+  .hw6{ grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 28px; }
+  .hw6__phone{ max-width: min(230px, 62vw); }
+  html:not(.js) .hw6__phone{ order: -1; }
+  .hw6__steps button{ grid-template-columns: 40px minmax(0, 1fr); padding: 16px 0; }
+  .hw6__n{ font-size: 1.25rem; }
+  .hw6__t b{ font-size: 1.0625rem; }
+  .hw6__t > span{ font-size: .9375rem; }
+  /* with the script: the steps as a row over the phone (a bar each, the open one filling), the open step's words under it */
+  html.js .hw6__steps{ grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  html.js .hw6__steps li, html.js .hw6__steps li:last-child{ border: 0; }
+  html.js .hw6__steps button{ display: grid; grid-template-columns: none; justify-items: center; gap: 2px; padding: 4px 2px 12px; }
+  html.js .hw6__n{ font-size: .75rem; letter-spacing: 0; }
+  html.js .hw6__k{ display: block; font: 600 .8125rem/1.2 var(--font); color: var(--muted); white-space: nowrap; }
+  html.js .hw6__steps li.is-on .hw6__k{ color: var(--ink); }
+  html.js .hw6__t{ position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html.js .hw6__bar{ top: auto; bottom: 0; left: 6px; right: 6px; background: #ebebeb; }
+  html.js .hw6.is-auto .hw6__steps li.is-done .hw6__bar::after{ transform: none; }   /* a step done keeps its bar full: the four read as a sequence */
+  html.js .hw6__cap{ display: grid; }
+  .hw6__cap p{ grid-area: 1 / 1; display: grid; justify-items: center; gap: 6px; margin: 0; text-align: center; visibility: hidden; }
+  .hw6__cap p.is-on{ visibility: visible; }
+  .hw6__cap b{ font: 600 1.0625rem/1.3 var(--font); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+  .hw6__cap span{ max-width: 34ch; font: 400 .9375rem/1.45 var(--font); color: var(--muted); text-wrap: pretty; }
+  .hw6__pp{ right: -42px; }
+}
+@media (prefers-reduced-motion: reduce){ .hw6__sc, .hw6__n, .hw6__t b{ transition: none; } }
+/* version C, stage C5 (2026-11-24): the math on the page's neutral ground (it was cream) and its funnel in greys; the price
+   card's right column starts with Included and the founder under it, from the top as the left one (it grew with 01/02/03 and
+   his number; centred, the two left a hole above Included) */
+.math6{ background: var(--soft); }
+.buy6__list{ align-content: start; }
+/* round 2 of version C, block 2 (his list 2026-11-24 #4): each piece a card, as Airbnb sets its amenities: a line icon, the
+   piece's name small, the playbook's pick large, why in one line, the other choices as chips. White on a hairline, so the
+   card preview beside them stays the one object with a shadow */
+.built6 .pc6{ display: grid; align-content: start; gap: 6px; padding: 22px 22px 24px; border: 1px solid var(--hairline); border-radius: 20px; background: #ffffff; }
+.pc6__i{ width: 28px; height: 28px; margin-bottom: 8px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pc6__k{ margin: 0; font: 600 .8125rem/1.2 var(--font); letter-spacing: .01em; color: var(--muted); }
+.pc6__v{ margin: 0; font: 600 1.125rem/1.3 var(--font); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.pc6__w{ margin: 0; font: 400 .9375rem/1.45 var(--font); color: var(--muted); text-wrap: pretty; }
+.pc6__o{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; font: 400 .8125rem/1.2 var(--font); color: var(--muted); }
+.pc6__o i{ padding: 5px 10px; border: 1px solid #dddddd; border-radius: var(--r-pill); font-style: normal; color: var(--ink); }
+@media (max-width: 720px){
+  /* one column on a phone, the icon at the left: two narrow columns wrapped every line and ran the section 400 px longer */
+  .kit6 .built6{ grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .built6 .pc6{ grid-template-columns: 26px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; padding: 14px 16px 16px; border-radius: 16px; }
+  .pc6 > p{ grid-column: 2; }
+  .pc6__i{ grid-row: 1 / span 4; width: 24px; height: 24px; margin: 0; }
+  .pc6__k{ font-size: .75rem; }
+  .pc6__v{ font-size: 1rem; }
+  .pc6__w{ font-size: .8125rem; line-height: 1.4; }
+  .pc6__o{ gap: 4px; font-size: .75rem; }
+  .pc6__o i{ padding: 4px 8px; }
+}
+/* round 2 of version C, block 3 (his list 2026-11-24 #5): below a computer's width the dashboard stays whole and its two phones
+   stand in front of its lower corner, the sales page in front at the left, Dana's page behind (on a computer: the same, at its side) */
+@media (max-width: 1100px){
+  .duo{ grid-template-columns: 1fr 1fr; }
+  .duo__desk{ grid-column: 1 / -1; }
+  .duo .duo__phone{ display: block; position: relative; top: auto; right: auto; grid-row: 2; width: min(70%, 250px); margin-top: clamp(-190px, -22vw, -70px); }
+  .duo .duo__phone--page{ grid-column: 1; justify-self: end; z-index: 2; margin-right: -8%; margin-top: clamp(-160px, -18vw, -56px); }
+  .duo .duo__phone:not(.duo__phone--page){ grid-column: 2; justify-self: start; margin-left: 2%; }
+  .duo figcaption{ grid-column: 1 / -1; }
+}
+/* round 2 of version C, block 4. #7: the sales page whole, as a site, scrolling slowly (still on "Meet Jordan" with less motion).
+   #9: what runs on its own, as a schedule (Airbnb's itinerary): a dot, when, what, and who does it. #10: three kinds of message,
+   each with its own mark: a gift for the thank-you, her card for the new customer's page, a bell for the reminder */
+.ownb-site, .ownb-tl, .ownb-keeps{ background: var(--soft); box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); }
+.ownb-site{ padding: 16px 16px 0; }
+.site6{ position: relative; height: 100%; overflow: hidden; border-radius: 14px 14px 0 0; background: #ffffff; box-shadow: var(--sh-card); }
+.site6__roll{ display: block; width: 100%; height: auto; transform: translateY(-32%); }   /* still: "Meet Jordan", its title whole (page-tall from films.py; ponytail audit 2026-11-24 #4) */
+/* his list of 2026-11-24 #4: down the page, a few seconds at its end, then its top again (a quick fade hides the jump). Its end
+   meets the card's edge at any width: the frame goes down its own height (the card's) while the page goes up its own */
+.site6__in{ height: 100%; }
+.anim .site6__in{ animation: site6-frame 32s cubic-bezier(.45, 0, .55, 1) infinite; }
+.anim .site6__roll{ animation: site6-roll 32s cubic-bezier(.45, 0, .55, 1) infinite; }
+/* his ask (2026-11-28): it waits at the page's top until the card is on screen (home.js adds .is-on), so nobody meets it halfway;
+   off screen it holds where it is */
+.anim .ownb-site:not(.is-on) .site6__in, .anim .ownb-site:not(.is-on) .site6__roll{ animation-play-state: paused; }
+@keyframes site6-frame{ 0%, 6%{ transform: translateY(0); } 80%, 92%{ transform: translateY(100%); } 92.5%, 100%{ transform: translateY(0); } }
+@keyframes site6-roll{
+  0%, 6%{ transform: translateY(-4%); opacity: 1; }
+  80%, 90%{ transform: translateY(-100%); opacity: 1; }
+  92%{ transform: translateY(-100%); opacity: 0; }
+  92.5%{ transform: translateY(-4%); opacity: 0; }
+  95%, 100%{ transform: translateY(-4%); opacity: 1; }
+}
+.ownb-tl{ display: grid; align-content: center; padding: 18px 20px; }
+.tl6{ display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.tl6 li{ position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; padding: 7px 0 7px 22px; }
+.tl6 li::before{ content: ""; position: absolute; left: 3px; top: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.tl6 li + li::after{ content: ""; position: absolute; left: 7px; top: -9px; height: 20px; border-left: 1px solid #cfcfcf; }
+.tl6 b{ grid-column: 1; font: 600 .8125rem/1.25 var(--font); color: var(--ink); }
+.tl6 span{ grid-column: 1; font: 400 .8125rem/1.3 var(--font); color: var(--muted); }
+.tl6 em{ grid-column: 2; grid-row: 1 / span 2; align-self: center; padding: 4px 8px; border-radius: var(--r-pill); background: #ffffff; box-shadow: inset 0 0 0 1px var(--hairline); font: 500 .6875rem/1.2 var(--font); font-style: normal; color: var(--ink); white-space: nowrap; }
+.tl6 em.tl6__you{ background: #222222; box-shadow: none; color: #ffffff; }
+.ownb-keeps{ display: grid; place-items: center; padding: 16px; }
+.kp6{ display: grid; gap: 8px; width: 100%; max-width: 360px; }
+.kp6__r{ display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: #ffffff; box-shadow: var(--sh-card); }
+.kp6__r > span{ display: grid; gap: 2px; min-width: 0; }
+.kp6__r small{ font: 500 .6875rem/1.2 var(--font); color: var(--muted); }
+.kp6__r b{ font: 600 .8125rem/1.3 var(--font); color: var(--ink); }
+.kp6__r em{ grid-column: 3; grid-row: 1; align-self: start; padding: 3px 8px; border-radius: var(--r-pill); font: 500 .6875rem/1.2 var(--font); font-style: normal; background: #e9f3ec; color: #17643a; }
+.kp6__r--nudge em{ background: #222222; color: #ffffff; }
+.kp6__ic{ display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #15703f; }
+.kp6__ic svg{ width: 18px; height: 18px; fill: none; stroke: #ffffff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.kp6__r--nudge .kp6__ic{ background: #222222; }
+.kp6__r img{ width: 30px; height: auto; margin-left: 3px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+@media (prefers-reduced-motion: reduce){ .site6__roll, .site6__in{ animation: none !important; } }
+@media (max-width: 720px){
+  /* a phone's card is narrower: a little more room for the picture, the chips under the words */
+  .ownb-tl{ padding: 14px 16px; }
+  .tl6 li{ grid-template-columns: minmax(0, 1fr); padding: 5px 0 5px 20px; }
+  .tl6 li::before{ top: 10px; }
+  .tl6 b, .tl6 span{ font-size: .75rem; }
+  .tl6 em{ grid-column: 1; grid-row: auto; justify-self: start; margin-top: 3px; padding: 2px 7px; font-size: .625rem; }
+  .ownb-keeps{ padding: 12px; }
+  .kp6{ gap: 6px; }
+  .kp6__r{ grid-template-columns: 30px minmax(0, 1fr); column-gap: 8px; padding: 8px 10px; }
+  .kp6__ic{ width: 30px; height: 30px; }
+  .kp6__ic svg{ width: 15px; height: 15px; }
+  .kp6__r img{ width: 26px; margin-left: 2px; }
+  .kp6__r small{ font-size: .625rem; }
+  .kp6__r b{ font-size: .75rem; }
+  .kp6__r em{ grid-column: 2; grid-row: auto; justify-self: start; margin-top: 3px; padding: 2px 7px; font-size: .625rem; }
+}

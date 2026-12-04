@@ -1,0 +1,193 @@
+/* Route Referrals sales page v3, on the rr-design playbook (.claude/skills/rr-design). Tokens in tokens.css (copied,
+   unchanged). Rebuilt on 2026-11-13 after the reference study (research/2026-11-13-referencias/00-ESTUDO.md): one sentence
+   under each headline, a large cropped phone that plays four real states of the product, photographs, objects with volume,
+   groups that go sideways on a phone, and no text arriving on scroll. Copy: research/2026-11-12-paginas/
+   04-COPY-PAGINA-DE-VENDAS.md (v3, approved). Screens are real screenshots of the product (ops/shots.py). */
+
+/* DM Sans, the file the app already serves (OFL, fonts/OFL-DM-Sans.txt): nothing is fetched from another address */
+@font-face{ font-family: "DM Sans"; src: url(fonts/dm-sans-latin.woff2) format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+*, *::before, *::after{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } }
+body{ margin: 0; background: var(--white); color: var(--ink); font: var(--t-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img{ max-width: 100%; display: block; }
+h1, h2, h3, p, ol, ul, figure, blockquote{ margin: 0; }
+ol, ul{ padding: 0; list-style: none; }
+h1, h2, h3{ text-wrap: balance; }
+p{ text-wrap: pretty; }
+a{ color: var(--ink); text-underline-offset: 3px; }
+a, button, summary{ touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible{ outline: none; box-shadow: var(--focus); border-radius: var(--r-sm); }
+.wrap{ width: 100%; max-width: var(--w-page); margin-inline: auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.skip{ position: absolute; left: -999px; }
+.skip:focus{ left: 16px; top: 16px; z-index: 100; background: var(--white); padding: 8px 12px; }
+/* one spine, two pages: the prospect's lines stay out of the home page (the server removes the other set) */
+html:not([data-page="prospect"]) [data-for="prospect"], html[data-page="prospect"] [data-for="home"]{ display: none; }
+
+/* type */
+/* the promise is the page's one large type (pasted review 2026-11-14: H1 60 beside H2 54 was a 10% step): 72 against 48 */
+.display{ font: var(--t-display); font-size: clamp(2.75rem, 1.5rem + 4.2vw, 4.5rem); letter-spacing: var(--tr-display); }
+.heading{ font: var(--t-heading); font-size: clamp(2rem, 1.25rem + 2.5vw, 3.5rem); letter-spacing: var(--tr-heading); }   /* 56 px on a computer (version C, C5: Airbnb's section titles) */
+/* nine sizes of letter on the whole page, each with a job: display, headline, proof, support, the ask (19 px bold), title
+   (18), body (16), caption (14) and label (12). A sentence-long headline keeps the headline's size and gets a wider
+   measure, so it is two lines and not four; on a phone it takes the proof size. */
+.hero-support{ font: var(--t-section-support); color: var(--muted); }
+.support{ font: var(--t-section-support); color: var(--muted); }
+.label{ font: var(--t-label); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+
+/* buttons */
+.btn{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 14px 28px; border: 0; border-radius: var(--r-pill);
+  font: 600 1rem/1 var(--font); text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: transform var(--d-fast) var(--ease), opacity var(--d) var(--ease); }
+.btn:active{ transform: scale(var(--press)); }
+.btn-primary{ background: var(--brand-2); background-image: var(--brand-grad); color: var(--brand-ink); font: var(--t-brand-btn); letter-spacing: -0.01em; }
+.micro{ font: var(--t-caption); color: var(--muted); }
+
+/* nav: fixed, frosted; its action shows once the hero's own is off screen (one vermilion action per view) */
+.nav{ position: fixed; inset: 0 0 auto; z-index: 50; height: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(255,255,255,.96); border-bottom: 1px solid transparent; transition: border-color var(--d) var(--ease); }
+@supports (backdrop-filter: blur(10px)){ .nav{ background: rgba(255,255,255,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); } }
+.nav.is-scrolled{ border-color: var(--hairline); }
+.nav .wrap{ height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand{ display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 1.125rem/1 var(--font); letter-spacing: -0.02em; color: var(--ink); }
+.brand svg{ width: 34px; height: 34px; flex: none; }
+.nav__right{ display: flex; align-items: center; gap: 12px; }
+/* three quiet links to the places a reader looks for (pasted review 2026-11-14); hidden on a phone */
+.nav__links{ display: flex; gap: 28px; margin-left: auto; margin-right: 24px; }
+.nav__links a{ min-height: 48px; display: inline-flex; align-items: center; font: 500 1rem/1 var(--font); text-decoration: none; color: var(--muted); }
+.nav__links a:hover{ color: var(--ink); }
+/* the nav's ask shows from the first screen on (his list 2026-11-30 #1; before it, only past the hero's own) */
+
+/* hero (since 2026-11-30, his pick: version B with his changes, the cover K2): the promise and the ask on the left, the film on
+   the right (research/2026-11-30-hero/) */
+.hero{ padding-block: calc(var(--nav-h) + 44px) 40px; }
+.hero .wrap{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 56px; }
+.hero__left{ display: grid; gap: 28px; justify-items: start; }
+.hero__text{ display: grid; gap: 18px; max-width: 600px; justify-items: start; }
+.hero .hero__h{ font-size: clamp(2.25rem, 1rem + 2.4vw, 3.25rem); text-wrap: pretty; }
+.hero .hero-support{ max-width: 500px; font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem); color: var(--ink); opacity: .78; }
+.hero__after{ display: grid; justify-items: start; gap: 14px; }
+.hero__cta{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.hero__when{ display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 14px 7px 12px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--white); font: 500 .875rem/1.3 var(--font); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.hero__when::before{ content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-art); }
+.hero__vsl{ display: grid; gap: 14px; justify-items: start; min-width: 0; }
+.hero__film{ width: 100%; }
+
+/* the gift as an object: a card with thickness, tilted, with a contact shadow (playbook rule 4) */
+
+/* facts band */
+
+/* chapters: a centered pair (headline, one sentence), then what it shows */
+.chapter{ padding-block: var(--chapter) 0; }
+/* the one dark ground: a graphite island, with the page's words and rules turned light inside it */
+.island{ --ink: #ffffff; --muted: #b0b0b0; --brand-text: #ff6a50; margin-inline: 24px; padding-block: 72px; background: #222222; color: var(--ink); border-radius: 32px; overflow: hidden; }
+.lead{ display: grid; gap: 16px; max-width: 760px; margin-inline: auto; text-align: center; }
+.lead .support{ max-width: 620px; margin-inline: auto; }
+.aside{ max-width: 720px; margin: 48px auto 0; text-align: center; font: var(--t-section-support); color: var(--ink); }
+
+/* where he is today: what is said at the fence, and the answer that never comes. Bubbles, as in the customer's own message
+   further down, so the gift is seen to answer this very moment. */
+
+.pips{ display: none; }
+
+/* a piece of a real screen, close to full size, so its words can be read: no phone around it */
+/* an exhibit: the piece on a pale backing, cut at the lower edge; its caption underneath, never over it */
+.cap{ max-width: 340px; margin-inline: auto; text-align: center; color: var(--muted); }
+.cap b{ display: block; margin-bottom: 4px; font: var(--t-title); color: var(--ink); }
+.cap--wide{ max-width: 620px; }
+
+/* the posts the product makes: four whole pictures side by side, every other one a step lower, each with its name */
+
+/* the moment: a photograph, her words, and the gift */
+
+/* the strong moment: the trade in a photograph, and the alert over it like a sheet of glass */
+
+/* how it starts: the screen he answers, and four steps, each with its object (ruled rows, no boxes) */
+
+/* the 90 days: three cards on the dark island, each drawing its funnel in dots. Proof numbers are never huge. */
+/* his trade first: three chips over the math; the one pressed puts its card in front */
+/* the three sums sit on one line, whatever the length of the key above them */
+/* the known results: a mosaic of pale tiles of different sizes; a funnel is drawn to scale, one bar a step */
+
+/* owners on word of mouth, said: three speech cards (cards are for people), the one in the middle large and in big type;
+   each is signed with its trade */
+
+/* who's behind this: the playbook's profile card (cards are for people) */
+
+/* the rest of a chapter's words, one tap away (a native details: there without script) */
+
+/* everything for $97: the whole product in view, two groups of a name and a line, three to a row (nothing that sells in a drawer) */
+
+
+/* question band and the pale ending: the headline at the left, the questions at the right; the ones that decide come open */
+.band{ background: var(--soft); margin-top: var(--chapter); padding-block: var(--chapter) 96px; }
+.faqgrid{ display: grid; grid-template-columns: minmax(0, 380px) minmax(0, var(--w-faq)); justify-content: center; gap: 72px; align-items: start; }
+.faq__head{ position: sticky; top: calc(var(--nav-h) + 32px); }
+.faq__text{ margin: 14px 0 0; font: 400 1rem/1.5 var(--font); color: var(--muted); }   /* a person to text (his list 2026-11-30 #8) */
+.q{ border-bottom: 1px solid var(--rule); }
+.q summary{ list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 18px 0; cursor: pointer; font: var(--t-title); font-weight: 600; color: var(--ink); }
+.q summary::-webkit-details-marker{ display: none; }
+.q summary::after{ content: ""; width: 9px; height: 9px; flex: none; margin-right: 4px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-3px) rotate(45deg); transition: transform var(--d) var(--ease); }
+.q[open] summary::after{ transform: translateY(2px) rotate(-135deg); }
+.q p{ padding: 0 32px 22px 0; color: var(--muted); line-height: 1.55; max-width: 580px; }
+.startgo{ display: flex; width: 100%; justify-content: center; }   /* the price card's one button, the card's width (since 2026-11-25 it goes straight to Stripe; the form it replaced was the card's width too) */
+
+/* footer */
+.foot{ border-top: 1px solid var(--hairline); padding-block: 32px 48px; background: var(--soft); }
+.foot .wrap{ display: grid; gap: 16px; }
+.foot__row{ display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font: var(--t-caption); color: var(--muted); }
+.foot a{ display: inline-block; padding-block: 4px; color: var(--muted); }   /* 26 px to a finger (phone check 2026-11-20) */
+.foot .brand svg{ width: 26px; height: 26px; }
+.foot .brand{ font-size: 1rem; }
+
+/* tablet */
+@media (max-width: 1100px){
+  .faqgrid{ grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .faq__head{ position: static; text-align: center; }
+  .faq{ max-width: var(--w-faq); margin-inline: auto; width: 100%; }
+  /* three exhibits, or three cards of dots, do not fit side by side: they go sideways here already, the next one showing
+     at the edge. The large quote goes above the other two. */
+}
+
+/* phone: the promise, one sentence, the product. The ask waits at the thumb from the first screen on, and every group of
+   three or more goes sideways with the next one showing at the edge (the references' phones: 7 to 13 screens). */
+@media (max-width: 720px){
+  .nav{ position: absolute; }   /* his review, 2026-11-18: on a phone the header stays at the top of the page, it doesn't follow the scroll */
+  html{ scroll-padding-top: 16px; }   /* so a jump to a section keeps no room for it (ponytail audit 2026-11-18 #3) */
+  :root{ --chapter: 56px; }
+  .nav__right, .nav__links{ display: none; }
+  .nav{ transition: border-color var(--d) var(--ease); }
+
+  /* a phone (his note, 2026-11-30): title, line, the film, the button, the price; the January line is not shown here */
+  .hero{ padding-block: calc(var(--nav-h) + 8px) 0; }
+  .hero .wrap{ grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; text-align: center; }
+  .hero__left, .hero__text{ display: contents; }
+  .hero__when{ display: none; }
+  .hero-support{ max-width: 340px; margin-inline: auto; }
+  .hero__vsl{ order: 1; width: 100%; justify-items: center; }
+  .hero__after{ order: 2; width: 100%; justify-items: center; gap: 10px; }
+  .hero__cta, .hero__cta .btn{ width: 100%; justify-content: center; }
+
+  .island{ margin-inline: 8px; border-radius: 24px; padding-block: 48px; }
+  .lead .support{ max-width: 340px; }
+  .aside{ margin-top: 32px; }
+
+  /* pips under a row to swipe: one per card, the one in view lit (made by the script) */
+  .pips{ display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+  .pips i{ width: 6px; height: 6px; border-radius: 50%; background: rgba(34,34,34,.22); }
+  .pips i.is-on{ background: var(--ink); }
+  /* the math on a phone: the chip picks one case and only that one shows (tabs over a carousel were two controls at once) */
+  /* rows to swipe: each piece stays big enough to read, and the next one shows at the edge. Each piece is a card with its
+     own ground, so what shows at the edge is the side of a card and never loose words cut by the screen. */
+  .cap{ text-align: left; margin-inline: 0; }
+  /* his is the one real face on the page: it is not a thumbnail on a phone */
+  .q summary{ min-height: 56px; padding: 14px 0; }
+  .q p{ line-height: 1.5; }
+  .band{ padding-bottom: 56px; }
+  .foot{ padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+}
+/* the smallest phones (320 px): the ask keeps its 19 px bold label, so its padding and the page's margin give way */
+@media (max-width: 360px){
+  .wrap{ padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .btn-primary{ padding-inline: 12px; }
+}
