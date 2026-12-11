@@ -12,7 +12,9 @@
      a-d loaded from a typed address were all white: e and f add the app's page transition (@view-transition, as Layout has),
      and the button goes to the next page of this site: e the app's bar as it is; f the same with its own view-transition-name.
      e and f were white too (his look, 2026-12-11): g puts the page and its bar in a block that enters as the app's do
-     (rr-rise: opacity and 8px up, .42s, both); h the same block entering by opacity only. -->
+     (rr-rise: opacity and 8px up, .42s, both); h the same block entering by opacity only. g and h were white too.
+     i: the app's dark "Undo" notice (.flash--undo: fixed, 84px above the edge, over the bar), gone after 4 s (display none);
+     j: the same, and when it goes the bar is hidden and shown in one frame; k: the notice higher, 140px, gone after 4 s. -->
 <style>
   html, body { margin: 0; background: #ffffff; color: #16171a; font: 400 17px/1.5 -apple-system, system-ui, sans-serif; }
   main { padding: max(16px, env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom)); }
@@ -34,10 +36,16 @@
   @keyframes rr-fade { from { opacity: 0; } }
   .v-g .in { animation: rr-rise .42s cubic-bezier(.2, .8, .2, 1) both; }
   .v-h .in { animation: rr-fade .42s cubic-bezier(.2, .8, .2, 1) both; }
+  .v-i .go, .v-j .go, .v-k .go { background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  .undo { display: none; }
+  .v-i .undo, .v-j .undo, .v-k .undo { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between;
+    padding: 12px 14px; border-radius: 16px; background: #16171a; color: #fff; font-weight: 500; box-shadow: 0 12px 26px -10px rgba(7, 9, 12, .55); }
+  .v-k .undo { bottom: calc(140px + env(safe-area-inset-bottom)); }
+  .undo.is-gone { display: none; }
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
 </style>
-<script>document.documentElement.className = 'v-' + ((/[?&]v=([a-h])/.exec(location.search) || [])[1] || 'a');</script>
+<script>document.documentElement.className = 'v-' + ((/[?&]v=([a-k])/.exec(location.search) || [])[1] || 'a');</script>
 </head>
 <body>
 <div class="in">
@@ -55,8 +63,12 @@
 </main>
 <div class="go"><a href="#">That's everyone: see your invite</a></div>
 </div>
+<p class="undo" role="status"><span>4 customers added.</span><b>Undo</b></p>
 <script>var v = document.documentElement.className.slice(2), n = +((/[?&]n=(\d+)/.exec(location.search) || [])[1] || 1);
   document.getElementById('h').textContent = 'Variant ' + v.toUpperCase() + (v > 'd' ? ', page ' + n : '');
-  if (v > 'd') document.querySelector('.go a').href = 'bar.html?v=' + v + '&n=' + (n + 1);</script>
+  if (v > 'd' && v < 'g') document.querySelector('.go a').href = 'bar.html?v=' + v + '&n=' + (n + 1);
+  if (v >= 'i') setTimeout(function () { document.querySelector('.undo').classList.add('is-gone');
+    if (v === 'j') { var g = document.querySelector('.go'); g.style.display = 'none'; requestAnimationFrame(function () { g.style.display = ''; }); }
+    document.getElementById('h').textContent += ' (notice gone)'; }, 4000);</script>
 </body>
 </html>
