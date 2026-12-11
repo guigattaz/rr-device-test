@@ -8,7 +8,9 @@
 <title>Bar test</title>
 <!-- Produto RR, 2026-12-11: which fixed bar at the screen's foot does iOS Safari paint its own bottom bar white under?
      On the app's first steps (a bar fixed at the foot, rgba white .94 with a blur) his Safari's bar came out black.
-     ?v=a the app's bar as it is; b opaque white, no blur; c translucent, no blur; d opaque white with the blur. -->
+     ?v=a the app's bar as it is; b opaque white, no blur; c translucent, no blur; d opaque white with the blur.
+     a-d loaded from a typed address were all white: e and f add the app's page transition (@view-transition, as Layout has),
+     and the button goes to the next page of this site: e the app's bar as it is; f the same with its own view-transition-name. -->
 <style>
   html, body { margin: 0; background: #ffffff; color: #16171a; font: 400 17px/1.5 -apple-system, system-ui, sans-serif; }
   main { padding: max(16px, env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom)); }
@@ -23,8 +25,12 @@
   .v-b .go { background: #ffffff; }
   .v-c .go { background: rgba(255, 255, 255, .94); }
   .v-d .go { background: #ffffff; -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  .v-e .go, .v-f .go { background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  .v-f .go { view-transition-name: gobar; }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
 </style>
-<script>document.documentElement.className = 'v-' + ((/[?&]v=([a-d])/.exec(location.search) || [])[1] || 'a');</script>
+<script>document.documentElement.className = 'v-' + ((/[?&]v=([a-f])/.exec(location.search) || [])[1] || 'a');</script>
 </head>
 <body>
 <main>
@@ -40,6 +46,8 @@
   <p>Etiam porta sem malesuada magna mollis euismod. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</p>
 </main>
 <div class="go"><a href="#">That's everyone: see your invite</a></div>
-<script>document.getElementById('h').textContent = 'Variant ' + document.documentElement.className.slice(2).toUpperCase();</script>
+<script>var v = document.documentElement.className.slice(2), n = +((/[?&]n=(\d+)/.exec(location.search) || [])[1] || 1);
+  document.getElementById('h').textContent = 'Variant ' + v.toUpperCase() + (v > 'd' ? ', page ' + n : '');
+  if (v > 'd') document.querySelector('.go a').href = 'bar.html?v=' + v + '&n=' + (n + 1);</script>
 </body>
 </html>
