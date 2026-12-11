@@ -10,7 +10,9 @@
      On the app's first steps (a bar fixed at the foot, rgba white .94 with a blur) his Safari's bar came out black.
      ?v=a the app's bar as it is; b opaque white, no blur; c translucent, no blur; d opaque white with the blur.
      a-d loaded from a typed address were all white: e and f add the app's page transition (@view-transition, as Layout has),
-     and the button goes to the next page of this site: e the app's bar as it is; f the same with its own view-transition-name. -->
+     and the button goes to the next page of this site: e the app's bar as it is; f the same with its own view-transition-name.
+     e and f were white too (his look, 2026-12-11): g puts the page and its bar in a block that enters as the app's do
+     (rr-rise: opacity and 8px up, .42s, both); h the same block entering by opacity only. -->
 <style>
   html, body { margin: 0; background: #ffffff; color: #16171a; font: 400 17px/1.5 -apple-system, system-ui, sans-serif; }
   main { padding: max(16px, env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom)); }
@@ -27,12 +29,18 @@
   .v-d .go { background: #ffffff; -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
   .v-e .go, .v-f .go { background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
   .v-f .go { view-transition-name: gobar; }
+  .v-g .go, .v-h .go { background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  @keyframes rr-rise { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes rr-fade { from { opacity: 0; } }
+  .v-g .in { animation: rr-rise .42s cubic-bezier(.2, .8, .2, 1) both; }
+  .v-h .in { animation: rr-fade .42s cubic-bezier(.2, .8, .2, 1) both; }
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
 </style>
-<script>document.documentElement.className = 'v-' + ((/[?&]v=([a-f])/.exec(location.search) || [])[1] || 'a');</script>
+<script>document.documentElement.className = 'v-' + ((/[?&]v=([a-h])/.exec(location.search) || [])[1] || 'a');</script>
 </head>
 <body>
+<div class="in">
 <main>
   <h1 id="h">Variant</h1>
   <p>Look at Safari's own bar at the bottom of the screen, under the dark button: white, grey or black?</p>
@@ -46,6 +54,7 @@
   <p>Etiam porta sem malesuada magna mollis euismod. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</p>
 </main>
 <div class="go"><a href="#">That's everyone: see your invite</a></div>
+</div>
 <script>var v = document.documentElement.className.slice(2), n = +((/[?&]n=(\d+)/.exec(location.search) || [])[1] || 1);
   document.getElementById('h').textContent = 'Variant ' + v.toUpperCase() + (v > 'd' ? ', page ' + n : '');
   if (v > 'd') document.querySelector('.go a').href = 'bar.html?v=' + v + '&n=' + (n + 1);</script>
